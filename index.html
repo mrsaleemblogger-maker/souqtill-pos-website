@@ -1601,6 +1601,27 @@ html[data-theme="light"] .shot{box-shadow:0 30px 65px rgba(10,26,63,.22), 0 0 0 
   startShopRotation();
 
   /* Counter demo */
+  var beepCtx = null;
+  function playScanBeep(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!beepCtx) beepCtx = new AC();
+      if(beepCtx.state === "suspended") beepCtx.resume();
+      var t = beepCtx.currentTime;
+      var osc = beepCtx.createOscillator();
+      var gain = beepCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1900, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.12, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+      osc.connect(gain);
+      gain.connect(beepCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.12);
+    }catch(e){}
+  }
   var products = [
     {name:"Rice 5 kg", price:12.00, ico:"R"},
     {name:"Cooking Oil 1 L", price:4.50, ico:"O"},
@@ -1617,7 +1638,7 @@ html[data-theme="light"] .shot{box-shadow:0 30px 65px rgba(10,26,63,.22), 0 0 0 
     b.type = "button"; b.className = "prod";
     b.setAttribute("aria-label", "Add " + p.name + " to demo bill");
     b.innerHTML = '<span class="ico" aria-hidden="true">' + p.ico + '</span><b>' + p.name + '</b><span>$' + p.price.toFixed(2) + '</span>';
-    b.addEventListener("click", function(){ cart[i] = (cart[i]||0) + 1; renderBill(); });
+    b.addEventListener("click", function(){ playScanBeep(); cart[i] = (cart[i]||0) + 1; renderBill(); });
     prodWrap.appendChild(b);
   });
   function money(n){ return "$" + n.toFixed(2); }
@@ -1635,7 +1656,7 @@ html[data-theme="light"] .shot{box-shadow:0 30px 65px rgba(10,26,63,.22), 0 0 0 
           '<span class="qty"><button type="button" class="minus" aria-label="Remove one ' + p.name + '">−</button><b>' + qty + '</b><button type="button" class="plus" aria-label="Add one ' + p.name + '">+</button></span>' +
           "<span>" + money(p.price * qty) + "</span>";
         row.querySelector(".minus").addEventListener("click", function(){ cart[k]--; renderBill(); });
-        row.querySelector(".plus").addEventListener("click", function(){ cart[k]++; renderBill(); });
+        row.querySelector(".plus").addEventListener("click", function(){ playScanBeep(); cart[k]++; renderBill(); });
         linesWrap.appendChild(row);
       });
     }
