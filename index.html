@@ -480,9 +480,75 @@ html[data-theme="light"] .foot a:hover{color:#0a1a3f}
 html[data-theme="light"] footer small a:hover{color:#0a1a3f;border-bottom-color:#0a1a3f}
 html[data-theme="light"] .brand-tag{color:#8a5d00}
 html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30px 65px rgba(10,26,63,.22)}
+
+/* ===== App colour schemes drifting like soft smoke (dhuaan) =====
+   Colours are the SouqTill app themes: slate, purple, green, blue and
+   orange, with the website's own gold. Very light, slow and behind all
+   content so text stays readable in Day and Night modes. */
+.smoke-bg{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; opacity:.62}
+main, footer, .page-view{position:relative; z-index:1}
+.smoke-bg span{
+  position:absolute; display:block; width:74vw; height:36vh; min-width:540px;
+  filter:blur(38px) saturate(1.05); mix-blend-mode:screen; will-change:transform,opacity;
+}
+.smoke-bg .s-slate{top:-9%; left:-18%;
+  background:radial-gradient(ellipse 55% 60% at 32% 52%, rgba(100,116,139,.40), transparent 68%),
+             radial-gradient(ellipse 45% 55% at 66% 40%, rgba(71,85,105,.32), transparent 70%);
+  animation:smoke-a 52s ease-in-out infinite alternate}
+.smoke-bg .s-purple{top:4%; right:-24%;
+  background:radial-gradient(ellipse 55% 60% at 38% 48%, rgba(139,92,246,.34), transparent 68%),
+             radial-gradient(ellipse 42% 52% at 70% 58%, rgba(124,58,237,.26), transparent 70%);
+  animation:smoke-b 64s ease-in-out infinite alternate}
+.smoke-bg .s-green{top:33%; left:-27%;
+  background:radial-gradient(ellipse 55% 58% at 34% 50%, rgba(34,197,94,.28), transparent 68%),
+             radial-gradient(ellipse 44% 54% at 68% 42%, rgba(22,163,74,.22), transparent 70%);
+  animation:smoke-c 58s ease-in-out infinite alternate}
+.smoke-bg .s-blue{top:47%; right:-19%;
+  background:radial-gradient(ellipse 56% 60% at 36% 52%, rgba(14,165,233,.34), transparent 68%),
+             radial-gradient(ellipse 43% 53% at 69% 40%, rgba(2,132,199,.27), transparent 70%);
+  animation:smoke-a 68s ease-in-out -22s infinite alternate-reverse}
+.smoke-bg .s-orange{top:71%; left:-15%;
+  background:radial-gradient(ellipse 55% 60% at 33% 50%, rgba(249,115,22,.30), transparent 68%),
+             radial-gradient(ellipse 44% 54% at 67% 58%, rgba(234,88,12,.23), transparent 70%);
+  animation:smoke-b 56s ease-in-out -14s infinite alternate-reverse}
+.smoke-bg .s-gold{top:85%; right:-25%;
+  background:radial-gradient(ellipse 55% 58% at 38% 50%, rgba(245,197,24,.26), transparent 68%),
+             radial-gradient(ellipse 42% 52% at 70% 42%, rgba(217,164,6,.20), transparent 70%);
+  animation:smoke-c 62s ease-in-out -30s infinite alternate-reverse}
+@keyframes smoke-a{
+  0%{transform:translate3d(-6vw,-4vh,0) rotate(-7deg) scale(1,1); opacity:.75}
+  50%{transform:translate3d(14vw,7vh,0) rotate(4deg) scale(1.16,.9); opacity:1}
+  100%{transform:translate3d(30vw,-3vh,0) rotate(-3deg) scale(1.05,1.02); opacity:.82}
+}
+@keyframes smoke-b{
+  0%{transform:translate3d(7vw,3vh,0) rotate(6deg) scale(1.08,.94); opacity:.8}
+  50%{transform:translate3d(-13vw,-6vh,0) rotate(-5deg) scale(.96,1.08); opacity:1}
+  100%{transform:translate3d(-28vw,5vh,0) rotate(3deg) scale(1.14,.92); opacity:.78}
+}
+@keyframes smoke-c{
+  0%{transform:translate3d(-4vw,6vh,0) rotate(-4deg) scale(.98,1.04); opacity:.82}
+  50%{transform:translate3d(16vw,-5vh,0) rotate(6deg) scale(1.15,.9); opacity:1}
+  100%{transform:translate3d(4vw,-9vh,0) rotate(-6deg) scale(1.04,1); opacity:.76}
+}
+/* Day mode: same smoke, softer pastel so dark text stays crisp. */
+html[data-theme="light"] .smoke-bg{opacity:.30}
+html[data-theme="light"] .smoke-bg span{mix-blend-mode:normal; filter:blur(44px) saturate(.92)}
+@media (max-width:620px){
+  .smoke-bg{opacity:.5}
+  html[data-theme="light"] .smoke-bg{opacity:.24}
+  .smoke-bg span{min-width:420px; filter:blur(30px) saturate(1.02)}
+}
+@media (prefers-reduced-motion:reduce){
+  .smoke-bg span{animation:none}
+}
+@media print{
+  .smoke-bg{display:none!important}
+}
 </style>
 </head>
 <body>
+
+<div class="smoke-bg" aria-hidden="true"><span class="s-slate"></span><span class="s-purple"></span><span class="s-green"></span><span class="s-blue"></span><span class="s-orange"></span><span class="s-gold"></span></div>
 
 <header>
   <div class="wrap nav">
@@ -990,8 +1056,8 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
         <li><b>Quick response guidance</b> — tell us your shop name and what you were doing when the problem happened, and the reply can go straight to the fix</li>
       </ul>
       <div class="support-grid" style="margin-top:28px">
-        <a class="support-card" href="tel:+923066560044"><span class="lbl">Phone / WhatsApp</span><p class="val">+92 306 6560044</p><p>Talk to us about setup, plans or any problem.</p></a>
-        <a class="support-card" href="mailto:mr.saleemblogger@gmail.com?subject=SouqTill%20POS%20support"><span class="lbl">Email</span><p class="val">mr.saleemblogger@gmail.com</p><p>Send your question and we will reply by email.</p></a>
+        <a class="support-card" href="#/support"><span class="lbl">Support / Contact</span><p class="val">Help &amp; contact</p><p>Setup, plans, login, billing and data help.</p></a>
+        <div class="support-card"><span class="lbl">In-app help form</span><p class="val">Inside SouqTill POS</p><p>Open Help in the app and send your request with your shop details.</p></div>
         <a class="support-card" href="#/privacy"><span class="lbl">Privacy Policy</span><p class="val">Your shop data</p><p>Read how your shop data is handled.</p></a>
       </div>
       <p class="detail-note"><b>Fastest route:</b> the in-app form already carries your shop and plan details — one message is enough to start.</p>
@@ -1060,7 +1126,7 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
       <details><summary>Does it work for pharmacies, electronics and clothing stores?</summary><p class="ans">Yes. Pharmacy and medical store billing gets barcode scanning, brands and expiry tracking. Electronics shops get brand-wise stock and stock value. Clothing and kids clothing stores can organise products by category and size — with low-stock alerts for every shop type.</p></details>
       <details><summary>Is there an Android or mobile version?</summary><p class="ans">The main POS counter runs on a Windows PC; there is no Android POS download for full checkout. The mobile companion is for login, management and scanning, while billing and checkout stay on the PC.</p></details>
       <details><summary>Can I change the currency to my country?</summary><p class="ans">Yes. SouqTill POS is for any country: set your shop currency and symbol — Rs, $, €, £, AED, SAR and more — choose whether the symbol shows on the left or right of amounts, and it appears on bills, receipts, reports, credit loan and totals.</p></details>
-      <details><summary>How do I get support?</summary><p class="ans">Use the request form inside the app any time — for offline/online issues or to request a new function — or contact us by phone or email below.</p></details>
+      <details><summary>How do I get support?</summary><p class="ans">Use the request form inside the app any time — for offline/online issues or to request a new function — or open the Support / Contact section below.</p></details>
     </div>
   </div>
 </section>
@@ -1071,12 +1137,12 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
     <div class="sec-head reveal">
       <p class="kicker">24/7 support</p>
       <h2>Help, whenever your shop needs it</h2>
-      <p>An issue offline or online, or a function your shop needs — send a request from inside SouqTill POS, or reach us directly:</p>
+      <p>An issue offline or online, or a function your shop needs — send a request from inside SouqTill POS, or open the Support / Contact page:</p>
     </div>
     <div class="support-grid">
-      <a class="support-card reveal" href="tel:+923066560044"><span class="lbl">Call / WhatsApp</span><p class="val">+92 306 6560044</p><p>Talk to us about setup, plans or any problem.</p></a>
-      <a class="support-card reveal" href="mailto:mr.saleemblogger@gmail.com?subject=SouqTill%20POS%20support"><span class="lbl">Email</span><p class="val">mr.saleemblogger@gmail.com</p><p>Send your question and we will reply by email.</p></a>
+      <div class="support-card reveal"><span class="lbl">In-app help form</span><p class="val">Inside SouqTill POS</p><p>Open Help in the app and send a request about setup, plans or any problem.</p></div>
       <a class="support-card reveal" href="#/support"><span class="lbl">Support centre</span><p class="val">Help &amp; contact</p><p>Guides for download, account, billing and data questions.</p></a>
+      <a class="support-card reveal" href="#/privacy"><span class="lbl">Privacy Policy</span><p class="val">Your shop data</p><p>Read how your shop data is handled.</p></a>
     </div>
   </div>
 </section>
@@ -1159,11 +1225,11 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
         <p>Do not send full card numbers, bank passwords, one-time codes or account passwords to support. If a payment is made through a bank or another payment provider, that provider handles the payment under its own privacy policy.</p>
 
         <h2>8. Support messages</h2>
-        <p>When you send a request from the in-app help form, by email or by phone or WhatsApp, we receive your message and the contact details you use. The in-app form may also include shop and plan details automatically so support can understand the problem without asking basic questions first. Support messages are used to answer you, fix issues, record bugs and improve the software.</p>
+        <p>When you send a request from the in-app help form or through the Support / Contact page, we receive your message and the account details you provide. The in-app form may also include shop and plan details automatically so support can understand the problem without asking basic questions first. Support messages are used to answer you, fix issues, record bugs and improve the software.</p>
 
         <h2>9. This website, cookies and analytics</h2>
         <p>This website does not use advertising cookies and does not run visitor analytics. The interactive counter and currency examples on the home page run in your browser and are not sent to us.</p>
-        <p>The site loads fonts from Google Fonts, so Google may receive technical information such as your IP address and browser details when those fonts load. The download button fetches the SouqTill POS installer from our release server; that server may receive technical information such as your IP address in order to deliver the file. Phone and email links open your own phone or email app.</p>
+        <p>The site loads fonts from Google Fonts, so Google may receive technical information such as your IP address and browser details when those fonts load. The download button fetches the SouqTill POS installer from our release server; that server may receive technical information such as your IP address in order to deliver the file.</p>
 
         <h2>10. How data is used and shared</h2>
         <ul>
@@ -1177,7 +1243,7 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
 
         <h2>11. Your choices, export and deletion</h2>
         <p>You can correct shop, product, customer and staff records inside the app, export supported records such as statements and reports to CSV, control staff permissions and approved devices, and choose whether Photo sync and Google Drive backup are on.</p>
-        <p>To request deletion of your account and Cloud Backup shop data, email <a href="mailto:mr.saleemblogger@gmail.com?subject=SouqTill%20POS%20data%20deletion%20request">mr.saleemblogger@gmail.com</a> from the account email, or contact <a href="tel:+923066560044">+92 306 6560044</a>. We may ask you to confirm account ownership before deleting anything, so another person cannot delete your shop. After deletion is confirmed, the account can be registered fresh. Data stored only on your own PC, and backup files in your own Google Drive, remain under your control to delete.</p>
+        <p>To request deletion of your account and Cloud Backup shop data, send a deletion request from the in-app help form while signed in to the account, or follow the guidance on the <a href="#/support">Support / Contact</a> page. We may ask you to confirm account ownership before deleting anything, so another person cannot delete your shop. After deletion is confirmed, the account can be registered fresh. Data stored only on your own PC, and backup files in your own Google Drive, remain under your control to delete.</p>
         <p>Some records may need to be kept for a limited time for security, subscription, dispute or legal reasons. If that applies to your request, support will explain what is kept and why.</p>
 
         <h2>12. Security and your responsibility</h2>
@@ -1187,7 +1253,7 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
         <p>SouqTill POS is business software for shop owners and their staff. It is not directed at children, and children should not create shop accounts.</p>
 
         <h2>14. Changes and contact</h2>
-        <p>If this policy changes, the updated version will be published on this page with a new “last updated” date. For privacy questions, data correction or deletion requests, contact <a href="mailto:mr.saleemblogger@gmail.com?subject=SouqTill%20POS%20privacy">mr.saleemblogger@gmail.com</a> or <a href="tel:+923066560044">+92 306 6560044</a>. See also our <a href="#/terms">Terms of Service</a>, <a href="#/refund">Refund Policy</a> and <a href="#/support">Support / Contact</a> page.</p>
+        <p>If this policy changes, the updated version will be published on this page with a new “last updated” date. For privacy questions, data correction or deletion requests, send a request from the in-app help form or see the <a href="#/support">Support / Contact</a> page. See also our <a href="#/terms">Terms of Service</a>, <a href="#/refund">Refund Policy</a> and <a href="#/support">Support / Contact</a> page.</p>
       </article>
 
       <article class="legal" data-page="terms" hidden>
@@ -1252,7 +1318,7 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
         <p>Nothing in these terms removes rights you cannot legally waive. If a problem occurs, contact support first so it can be investigated and, where possible, fixed.</p>
 
         <h2>12. Changes and contact</h2>
-        <p>Updated terms will be published on this page with a new “last updated” date. Continuing to use SouqTill POS after an update means you accept the updated terms. Questions: <a href="mailto:mr.saleemblogger@gmail.com?subject=SouqTill%20POS%20terms">mr.saleemblogger@gmail.com</a> or <a href="tel:+923066560044">+92 306 6560044</a>.</p>
+        <p>Updated terms will be published on this page with a new “last updated” date. Continuing to use SouqTill POS after an update means you accept the updated terms. Questions: send a request from the in-app help form or see the <a href="#/support">Support / Contact</a> page.</p>
       </article>
 
       <article class="legal" data-page="refund" hidden>
@@ -1281,9 +1347,8 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
         <h2>3. How to request a refund</h2>
         <p>Contact support as soon as you notice the problem:</p>
         <ul>
-          <li>Email: <a href="mailto:mr.saleemblogger@gmail.com?subject=SouqTill%20POS%20refund%20request">mr.saleemblogger@gmail.com</a></li>
-          <li>Phone / WhatsApp: <a href="tel:+923066560044">+92 306 6560044</a></li>
-          <li>Or send a request from the help form inside SouqTill POS.</li>
+          <li>Send a request from the help form inside SouqTill POS.</li>
+          <li>Or follow the guidance on the <a href="#/support">Support / Contact</a> page.</li>
         </ul>
         <p>Include your account username or email, shop name, plan paid for, payment date, amount, payment reference or confirmation, and a short explanation. Never send full card numbers, bank passwords, one-time codes or your SouqTill password.</p>
 
@@ -1301,14 +1366,14 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
         <div class="page-hero" style="margin-bottom:8px">
           <span class="square-label"><span class="dot" aria-hidden="true"></span> 24/7 support request</span>
           <h1 tabindex="-1">Support / Contact</h1>
-          <p class="lead">Help with download, setup, login, billing, Cloud Backup, subscription and data questions — from inside the app or directly.</p>
+          <p class="lead">Help with download, setup, login, billing, Cloud Backup, subscription and data questions — through the help form inside the app.</p>
           <span class="updated">Send a request any time</span>
         </div>
 
         <div class="page-cards">
-          <div class="page-card"><h3>Call / WhatsApp</h3><p class="big"><a href="tel:+923066560044">+92 306 6560044</a></p><p>For setup, plans, login problems and urgent counter issues.</p></div>
-          <div class="page-card"><h3>Email</h3><p class="big"><a href="mailto:mr.saleemblogger@gmail.com?subject=SouqTill%20POS%20support">mr.saleemblogger@gmail.com</a></p><p>For account, subscription, refund, privacy and deletion requests.</p></div>
           <div class="page-card"><h3>In-app help form</h3><p>Open Help inside SouqTill POS and send an issue, complaint or feature request. Your shop and plan details go with the message, so support can start from your exact situation.</p></div>
+          <div class="page-card"><h3>Account &amp; subscription help</h3><p>For account, subscription, refund, privacy and deletion requests, send a request from the in-app help form while signed in, and include the details listed below.</p></div>
+          <div class="page-card"><h3>Privacy &amp; your data</h3><p>How shop data, Cloud Backup and deletion requests are handled.</p><p><a href="#/privacy">Read the Privacy Policy →</a></p></div>
           <div class="page-card"><h3>Download help</h3><p>Need the installer or system requirements first?</p><p><a href="#/download">Open the Download page →</a></p></div>
         </div>
 
@@ -1375,7 +1440,7 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
         <p>Read the <a href="#/terms">Terms of Service</a> and <a href="#/refund">Refund Policy</a> before paying, and the <a href="#/privacy">Privacy Policy</a> for Cloud Backup, product thumbnails, device logs and data deletion.</p>
 
         <h2>Need help installing?</h2>
-        <p>Contact <a href="#/support">Support / Contact</a>, call or WhatsApp <a href="tel:+923066560044">+92 306 6560044</a>, or email <a href="mailto:mr.saleemblogger@gmail.com?subject=SouqTill%20POS%20download%20help">mr.saleemblogger@gmail.com</a>.</p>
+        <p>See <a href="#/support">Support / Contact</a>, or send a request from the help form inside SouqTill POS.</p>
       </article>
 
       </div>
@@ -1423,7 +1488,7 @@ html[data-theme="light"] .shot{box-shadow:14px 14px 0 rgba(245,197,24,.16), 0 30
     privacy: { title: "Privacy Policy — SouqTill POS", desc: "SouqTill POS Privacy Policy: account and shop data, Cloud Backup, Google Drive backup, product thumbnails, device and activity logs, staff data, support messages and data deletion." },
     terms: { title: "Terms of Service — SouqTill POS", desc: "SouqTill POS Terms of Service: Windows 10/11 requirements, free trial limits, paid plans, account and device security, acceptable use and backup responsibility." },
     refund: { title: "Refund Policy — SouqTill POS", desc: "SouqTill POS Refund Policy: manual subscriptions reviewed case by case through support, with no automatic refund guarantee. Use the free trial first." },
-    support: { title: "Support / Contact — SouqTill POS", desc: "Contact SouqTill POS support by phone, WhatsApp, email or the in-app help form for download, login, billing, Cloud Backup, subscription and data help." },
+    support: { title: "Support / Contact — SouqTill POS", desc: "Contact SouqTill POS support through the in-app help form for download, login, billing, Cloud Backup, subscription and data help." },
     download: { title: "Download SouqTill POS — Offline POS Software for PC", desc: "Download SouqTill POS offline POS software for Windows 10/11 PC. Free trial with counter billing, stock, credit loan, reports, staff security and Cloud Backup." }
   };
   function applyRoute(moveFocus){
