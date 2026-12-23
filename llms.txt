@@ -1,0 +1,77 @@
+# SouqTill POS
+
+> SouqTill POS is point of sale (POS) software for shops, supermarkets, restaurants, fast food outlets, cafes, bakeries, grocery stores, medical stores and pharmacies, electronics shops, clothing stores, departmental stores, wholesale and retail businesses, big shops, retail chains and small shops. In the UK it works as an ePOS system on a Windows PC. It combines shop billing software with inventory management: fast offline billing, barcode and QR scanning, stock, customer credit loan, reports, staff security and Cloud Backup on Windows 10/11 (64-bit). A free trial is available, then paid plans apply; it is not a free full version forever.
+
+Website: https://souqtill.com/
+Download: https://souqtill.com/download/
+
+## Rating
+
+- Aggregate rating: 4.96 out of 5
+- Reviews: 5 customer reviews
+- Pakistan: Ibraheem (Drink Corner) 5.0, Perfect Pizza 5.0, Faisal Awan 5.0
+- UAE: Mark Santos 5.0, Faisal Al Otaiba 4.8
+
+## Current Offer
+
+- New Year Offer: 45% OFF yearly plans only
+- Offer ends: 15 January 2027
+- Starter Yearly: $49.50 (was $90)
+- Growth Yearly: $104.50 (was $190)
+- Business Yearly: $214.50 (was $390)
+
+## Pricing
+
+- Free trial available, then paid plans apply
+- Starter: $9/month or $90/year, 1 seat/PC
+- Growth: $19/month or $190/year, 2 seats/PCs
+- Business: $39/month or $390/year, 5 seats/PCs
+- Yearly pricing is monthly price x 10 before any offer discount
+
+## Main Features
+
+- Point of sale software and POS system for retail, supermarkets and restaurants
+- ePOS system for UK shops on Windows PC
+- Shop billing software with barcode and QR counter billing
+- Offline billing for small and big shops; internet is needed for first sign-in, sync and updates
+- Inventory management software with stock value, low stock and expiry
+- Supermarket billing software, restaurant POS system and retail POS system counters
+- Fast food, cafe and bakery counter billing
+- Grocery store, pharmacy, electronics shop and clothing store billing
+- Barcode and QR scanning, including camera scanning
+- Products with photo and image search, barcode, SKU, brand, category, low stock and expiry
+- Customer credit loan management
+- Sales and profit reports
+- Staff device security, staff management and activity log with login, device, result and reason for owner monitoring
+- Cloud Backup and multi-PC sync
+- Brands and suppliers with balance due
+- Accounts, expenses and daily cash
+- Bills history with search, view, reprint, receipt preview and returns
+- Colour themes with card and list view
+- Easy username login, user switch and in-app update
+- Currency change for any country, with symbol left or right on bills, reports and totals
+- In-app support request and help form
+
+## System Requirements
+
+- Windows 10 or Windows 11, 64-bit only
+- 64-bit dual-core processor or better
+- 4 GB RAM minimum, 8 GB recommended
+- 1 GB storage, SSD recommended
+- 1366x768 display or higher
+- Internet for first sign-in, sync and updates; billing works offline
+- Mobile app: Coming Soon on the website
+
+## Pages
+
+- [Home](https://souqtill.com/): POS software overview, features, pricing, reviews and free trial
+- [Download](https://souqtill.com/download/): Download SouqTill POS for Windows and system requirements
+- [Releases](https://souqtill.com/releases/): Windows PC client release updates, one release per day with everything that changed that day
+- [Support](https://souqtill.com/support/): Support and help
+- [Privacy Policy](https://souqtill.com/privacy-policy/): Privacy policy
+- [Terms](https://souqtill.com/terms/): Terms of use
+- [Refund Policy](https://souqtill.com/refund-policy/): Refund policy
+
+## Optional
+
+- [Sitemap](https://souqtill.com/sitemap.xml): XML sitemap with 7 pages
