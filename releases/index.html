@@ -78,17 +78,24 @@ document.head.appendChild(p);
 @media(max-width:520px){}
 @media(max-width:520px){}
 @media(prefers-reduced-motion:reduce){}
-.offer-sticker{position:fixed;left:14px;bottom:14px;z-index:9980;width:168px;background:linear-gradient(150deg,#0d2a5c,#07142e 65%);color:#fff;border:2px dashed #f2c94c;border-radius:6px;padding:14px 12px 11px;text-align:center;transform:rotate(-4deg);box-shadow:0 14px 34px rgba(0,0,0,.45);cursor:pointer;font-family:Manrope,system-ui,sans-serif}
-.offer-sticker:hover{transform:rotate(-2deg) scale(1.03)}
-.offer-sticker .st-tag{display:inline-block;background:#c9a227;color:#07142e;font-weight:800;letter-spacing:.1em;font-size:10px;padding:3px 8px;border-radius:3px;text-transform:uppercase}
-.offer-sticker .st-big{font-family:Sora,Manrope,sans-serif;font-size:34px;line-height:1;margin:7px 0 2px;color:#f2c94c;font-weight:800}
-.offer-sticker .st-sub{font-size:13px;font-weight:700;margin:0}
-.offer-sticker .st-exp{font-size:11px;color:#c7d3ea;margin:5px 0 0}
-.offer-sticker .st-x{position:absolute;top:2px;right:5px;background:none;border:0;color:#c7d3ea;font-size:16px;cursor:pointer;line-height:1;padding:4px;z-index:5}
-.offer-sticker .offer-sticker .sb1{left:6px;top:8px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c9a227 70%)}
-.offer-sticker .sb2{right:20px;top:26px;width:14px;height:18px;background:radial-gradient(circle at 35% 30%,#7fa8e0,#1d4e89 72%);animation-delay:.7s}
+.offer-sticker{position:fixed;left:14px;bottom:14px;z-index:9980;width:168px;background:linear-gradient(150deg,#0d2a5c,#07142e 65%);color:#fff;border:2px dashed #f2c94c;border-radius:6px;padding:14px 12px 11px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.45);cursor:pointer;font-family:Manrope,system-ui,sans-serif;overflow:hidden;animation:stickerFloat 3.4s ease-in-out infinite;will-change:transform}
+.offer-sticker[hidden]{display:none!important}
+.offer-sticker::after{content:"";position:absolute;top:-60%;bottom:-60%;left:-80%;width:55%;background:linear-gradient(105deg,transparent,rgba(255,233,168,.38),rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:stickerShine 4.8s ease-in-out infinite;pointer-events:none;z-index:2}
+.offer-sticker:hover{animation-play-state:paused;transform:rotate(-2deg) translateY(-4px) scale(1.04)}
+.offer-sticker .st-tag{position:relative;z-index:3;display:inline-block;background:#c9a227;color:#07142e;font-weight:800;letter-spacing:.1em;font-size:10px;padding:3px 8px;border-radius:3px;text-transform:uppercase}
+.offer-sticker .st-big{position:relative;z-index:3;font-family:Sora,Manrope,sans-serif;font-size:34px;line-height:1;margin:7px 0 2px;color:#f2c94c;font-weight:800;text-shadow:0 2px 14px rgba(242,201,76,.35)}
+.offer-sticker .st-sub{position:relative;z-index:3;font-size:13px;font-weight:700;margin:0}
+.offer-sticker .st-exp{position:relative;z-index:3;font-size:11px;color:#c7d3ea;margin:5px 0 0}
+.offer-sticker .st-x{position:absolute;top:2px;right:5px;background:none;border:0;color:#c7d3ea;font-size:16px;cursor:pointer;line-height:1;padding:4px;z-index:6}
+.offer-sticker .balloon{position:absolute;width:16px;height:20px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;opacity:.92;pointer-events:none;z-index:1;animation:balloonSway 2.7s ease-in-out infinite alternate;transform-origin:50% 100%}
+.offer-sticker .balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:rgba(255,255,255,.55)}
+.offer-sticker .sb1{left:7px;top:9px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c9a227 72%)}
+.offer-sticker .sb2{right:22px;top:28px;width:13px;height:17px;background:radial-gradient(circle at 35% 30%,#9fc0ef,#1d4e89 72%);animation-duration:3.2s;animation-delay:.6s}
+@keyframes stickerFloat{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2.4deg) translateY(-7px)}}
+@keyframes stickerShine{0%,55%{left:-80%}78%,100%{left:135%}}
+@keyframes balloonSway{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-4px)}}
 @media(max-width:520px){.offer-sticker{width:138px;left:10px;bottom:10px;padding:11px 9px 9px}.offer-sticker .st-big{font-size:28px}}
-@media(prefers-reduced-motion:reduce){.offer-sticker }
+@media(prefers-reduced-motion:reduce){.offer-sticker,.offer-sticker::after,.offer-sticker .balloon{animation:none!important}.offer-sticker{transform:rotate(-4deg)}}
 </style>
 </head>
 <body>
