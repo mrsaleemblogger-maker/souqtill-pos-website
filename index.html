@@ -676,15 +676,44 @@ document.head.appendChild(p);
 </div>
 </section>
 <!-- CUSTOMER REVIEWS -->
+<style>
+.rev-wrap{position:relative}
+.rev-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#d4af37 transparent;padding:4px 2px 14px;cursor:grab}
+.rev-track:active{cursor:grabbing}
+.rev-track::-webkit-scrollbar{height:6px}
+.rev-track::-webkit-scrollbar-thumb{background:#d4af37;border-radius:3px}
+.rev-card{flex:0 0 min(340px,85vw);scroll-snap-align:start}
+.rev-arrow{position:absolute;top:42%;z-index:3;width:38px;height:38px;border:1px solid rgba(212,175,55,.7);background:#0b1f3a;color:#d4af37;font-size:24px;line-height:1;cursor:pointer;border-radius:3px}
+.rev-prev{left:-8px}.rev-next{right:-8px}
+@media(max-width:640px){.rev-arrow{width:32px;height:32px}.rev-prev{left:0}.rev-next{right:0}}
+.flag-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.55);color:#f3d67b;font-size:12px;font-weight:700;letter-spacing:.4px;padding:3px 8px 3px 4px;border-radius:3px;vertical-align:middle;margin-right:8px}
+.flag-ico{position:relative;display:inline-block;width:24px;height:16px;border:1px solid rgba(255,255,255,.65);border-radius:2px;overflow:hidden;flex:0 0 auto}
+.flag-pk{background:linear-gradient(90deg,#fff 0 25%,#01411c 25% 100%)}
+.flag-pk::after{content:"\262A";position:absolute;right:2px;top:50%;transform:translateY(-52%);color:#fff;font-size:10px;line-height:1}
+.flag-ae{background:linear-gradient(90deg,#e00025 0 28%,rgba(0,0,0,0) 28%),linear-gradient(180deg,#00732f 0 33.3%,#fff 33.3% 66.6%,#000 66.6% 100%)}
+</style>
+
 <section id="reviews" style="padding-top:20px"><div class="wrap">
 <div class="sec-head center"><h2>What shop owners say</h2><p>Real feedback from businesses using SouqTill POS.</p></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
-<article style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="5 out of 5 stars">★★★★★</p><p style="margin:0 0 16px;line-height:1.65">&ldquo;I really liked this software. There was a lot of demand for it in the market. I especially liked the product images feature.&rdquo;</p><p style="margin:0"><b style="color:#fff">🇵🇰 Ibraheem</b><br><span style="color:#c9d4e6">Drink Corner — ice creams and similar products — Pakistan</span></p></article>
-<article style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="5 out of 5 stars">★★★★★</p><p style="margin:0 0 16px;line-height:1.65">&ldquo;It is better for our restaurant. We needed a POS with product images, and it is helping us a lot.&rdquo;</p><p style="margin:0"><b style="color:#fff">🇵🇰 Perfect Pizza</b><br><span style="color:#c9d4e6">Restaurant — Pakistan</span></p></article>
-<article style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="5 out of 5 stars">★★★★★</p><p style="margin:0 0 16px;line-height:1.65">&ldquo;With the cloud system, I can keep an eye on my shop from anywhere.&rdquo;</p><p style="margin:0"><b style="color:#fff">🇵🇰 Faisal Awan</b><br><span style="color:#c9d4e6">SouqTill POS customer — Pakistan</span></p></article>
-<article style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="5 out of 5 stars">★★★★★</p><p style="margin:0 0 16px;line-height:1.65">&ldquo;I tested it for my mart and really liked it. The staff management is excellent. If possible, I would buy a lifetime plan, but for now I am happy with the yearly plan.&rdquo;</p><p style="margin:0"><b style="color:#fff">🇦🇪 Mark Santos</b><br><span style="color:#c9d4e6">Mart — UAE</span></p></article>
-<article style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="4.8 out of 5 stars">★★★★★ <span style="font-size:14px;letter-spacing:0">4.8/5</span></p><p style="margin:0 0 16px;line-height:1.65">&ldquo;I need a 32-bit version because many of my PCs are not the latest, but for now I really like the 64-bit version.&rdquo;</p><p style="margin:0"><b style="color:#fff">🇦🇪 Faisal Al Otaiba</b><br><span style="color:#c9d4e6">SouqTill POS customer — UAE</span></p></article>
-</div></div></section>
+<div class="rev-wrap"><button type="button" class="rev-arrow rev-prev" id="revPrev" aria-label="Previous reviews">&#8249;</button><div class="rev-track" id="revTrack" tabindex="0" aria-label="Customer reviews, scroll left or right">
+<article class="rev-card" style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="5 out of 5 stars">★★★★★</p><p style="margin:0 0 16px;line-height:1.65">&ldquo;I really liked this software. There was a lot of demand for it in the market. I especially liked the product images feature.&rdquo;</p><p style="margin:0"><span class="flag-badge"><span class="flag-ico flag-pk" aria-hidden="true"></span>Pakistan</span><b style="color:#fff">Ibraheem</b><br><span style="color:#c9d4e6">Drink Corner — ice creams and similar products</span></p></article>
+<article class="rev-card" style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="5 out of 5 stars">★★★★★</p><p style="margin:0 0 16px;line-height:1.65">&ldquo;It is better for our restaurant. We needed a POS with product images, and it is helping us a lot.&rdquo;</p><p style="margin:0"><span class="flag-badge"><span class="flag-ico flag-pk" aria-hidden="true"></span>Pakistan</span><b style="color:#fff">Perfect Pizza</b><br><span style="color:#c9d4e6">Restaurant</span></p></article>
+<article class="rev-card" style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="5 out of 5 stars">★★★★★</p><p style="margin:0 0 16px;line-height:1.65">&ldquo;With the cloud system, I can keep an eye on my shop from anywhere.&rdquo;</p><p style="margin:0"><span class="flag-badge"><span class="flag-ico flag-pk" aria-hidden="true"></span>Pakistan</span><b style="color:#fff">Faisal Awan</b><br><span style="color:#c9d4e6">SouqTill POS customer</span></p></article>
+<article class="rev-card" style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="5 out of 5 stars">★★★★★</p><p style="margin:0 0 16px;line-height:1.65">&ldquo;I tested it for my mart and really liked it. The staff management is excellent. If possible, I would buy a lifetime plan, but for now I am happy with the yearly plan.&rdquo;</p><p style="margin:0"><span class="flag-badge"><span class="flag-ico flag-ae" aria-hidden="true"></span>UAE</span><b style="color:#fff">Mark Santos</b><br><span style="color:#c9d4e6">Mart</span></p></article>
+<article class="rev-card" style="background:linear-gradient(160deg,#0b1f3a,#10294d);border:1px solid rgba(212,175,55,.45);border-radius:4px;padding:22px;color:#eef2f8"><p style="color:#d4af37;font-size:20px;letter-spacing:3px;margin:0 0 12px" aria-label="4.8 out of 5 stars">★★★★★ <span style="font-size:14px;letter-spacing:0">4.8/5</span></p><p style="margin:0 0 16px;line-height:1.65">&ldquo;I need a 32-bit version because many of my PCs are not the latest, but for now I really like the 64-bit version.&rdquo;</p><p style="margin:0"><span class="flag-badge"><span class="flag-ico flag-ae" aria-hidden="true"></span>UAE</span><b style="color:#fff">Faisal Al Otaiba</b><br><span style="color:#c9d4e6">SouqTill POS customer</span></p></article>
+</div><button type="button" class="rev-arrow rev-next" id="revNext" aria-label="Next reviews">&#8250;</button></div></div></section>
+<script>
+(function(){var t=document.getElementById('revTrack');if(!t)return;
+function step(d){var c=t.querySelector('.rev-card');t.scrollBy({left:d*((c?c.offsetWidth:340)+16),behavior:'smooth'});}
+var p=document.getElementById('revPrev'),n=document.getElementById('revNext');
+if(p)p.addEventListener('click',function(){step(-1);});
+if(n)n.addEventListener('click',function(){step(1);});
+var down=false,sx=0,sl=0;
+t.addEventListener('pointerdown',function(e){down=true;sx=e.clientX;sl=t.scrollLeft;});
+window.addEventListener('pointermove',function(e){if(down)t.scrollLeft=sl-(e.clientX-sx);});
+window.addEventListener('pointerup',function(){down=false;});
+})();
+</script>
 <!-- FAQ -->
 <section id="faq" style="padding-top:20px">
 <div class="wrap">
@@ -819,7 +848,8 @@ document.head.appendChild(p);
 <h2>13. Children</h2>
 <p>SouqTill POS is business software for shop owners and their staff. It is not directed at children, and children should not create shop accounts.</p>
 <h2>14. Changes and contact</h2>
-<p>If this policy changes, the updated version will be published on this page with a new “last updated” date. For privacy questions, data correction or deletion requests, send a request from the in-app help form or see the <a href="/support/">Support / Contact</a> page. See also our <a href="/terms/">Terms of Service</a>, <a href="/refund-policy/">Refund Policy</a> and <a href="/support/">Support / Contact</a> page.</p>
+<p>If this policy changes, the updated version will be published on this page with a new “last updated” date. For privacy questions, data correction or deletion requests, send a request from the in-app help form or see the <a href="/support/">Support / Contact</a> page. See also our <a href="/terms/">Terms of Service</a>, <a href="/refund-policy/">Refund Policy</a>
+<a href="/llms.txt">llms.txt</a> and <a href="/support/">Support / Contact</a> page.</p>
 </article>
 <article class="legal" data-page="terms" hidden>
 <div class="page-hero" style="margin-bottom:8px">
