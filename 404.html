@@ -1840,11 +1840,10 @@ chatMessage.focus();
 </div>
 <script>
 (function(){
-var KEY="st_offer45_sticker_closed",EXP=new Date("2027-01-15T23:59:59").getTime(),st=document.getElementById("offerSticker");
+try{localStorage.removeItem("st_offer45_sticker_closed");localStorage.removeItem("st_offer45_closed");}catch(e){}var KEY="",EXP=new Date("2027-01-15T23:59:59").getTime(),st=document.getElementById("offerSticker");
 if(!st||Date.now()>EXP)return;
-try{var t=+localStorage.getItem(KEY)||0;if(Date.now()-t<864e5)return;}catch(e){}
 st.hidden=false;
-document.getElementById("offerStickerClose").addEventListener("click",function(e){e.stopPropagation();st.hidden=true;try{localStorage.setItem(KEY,String(Date.now()));}catch(err){}});
+document.getElementById("offerStickerClose").addEventListener("click",function(e){e.stopPropagation();st.hidden=true;});
 function go(){var y=document.getElementById("btnYearly"),p=document.getElementById("pricing");if(y&&p){y.click();p.scrollIntoView({behavior:"smooth"});}else{location.href="/#pricing";}}
 st.addEventListener("click",go);
 st.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
