@@ -39,6 +39,7 @@ Download: https://souqtill.com/download/
 - Fast food, cafe and bakery counter billing
 - Grocery store, pharmacy, electronics shop and clothing store billing
 - Barcode and QR scanning, including camera scanning
+- Touchscreen POS counter with big touch buttons and product photo cards for Windows touch screen PCs
 - Products with photo and image search, barcode, SKU, brand, category, low stock and expiry
 - Customer credit loan management
 - Sales and profit reports
@@ -65,6 +66,7 @@ Download: https://souqtill.com/download/
 ## Pages
 
 - [Home](https://souqtill.com/): POS software overview, features, pricing, reviews and free trial
+- [Touch POS](https://souqtill.com/touch-pos/): Touchscreen POS software, touch counter features, preview screens and requirements
 - [Download](https://souqtill.com/download/): Download SouqTill POS for Windows and system requirements
 - [Releases](https://souqtill.com/releases/): Windows PC client release updates, one release per day with everything that changed that day
 - [Support](https://souqtill.com/support/): Support and help
@@ -74,4 +76,4 @@ Download: https://souqtill.com/download/
 
 ## Optional
 
-- [Sitemap](https://souqtill.com/sitemap.xml): XML sitemap with 7 pages
+- [Sitemap](https://souqtill.com/sitemap.xml): XML sitemap with 8 pages
