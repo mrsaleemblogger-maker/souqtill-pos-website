@@ -4,6 +4,9 @@
 
 Website: https://souqtill.com/
 Download: https://souqtill.com/download/
+Grocery POS: https://souqtill.com/grocery-pos-software/
+Restaurant POS: https://souqtill.com/restaurant-pos-software/
+Pharmacy POS: https://souqtill.com/pharmacy-pos-software/
 
 ## Rating
 
