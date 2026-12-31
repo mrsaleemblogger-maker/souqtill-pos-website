@@ -47,14 +47,12 @@ document.head.appendChild(p);
 <meta name="theme-color" content="#0b2b5d">
 <title>Page not found — SouqTill POS</title>
 <meta id="metaDescription" name="description" content="This SouqTill POS page does not exist. Go back home or open Download, Support, Privacy Policy, Terms or Refund Policy.">
-<meta id="metaKeywords" name="keywords" content="SouqTill POS">
-<meta id="metaRobots" name="robots" content="noindex, follow">
+<meta id="metaRobots" name="robots" content="noindex">
 <meta name="author" content="SouqTill POS">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SouqTill POS">
 <meta property="og:locale" content="en_US">
-<meta id="ogUrl" property="og:url" content="https://souqtill.com/">
 <meta id="ogTitle" property="og:title" content="Page not found — SouqTill POS">
 <meta id="ogDescription" property="og:description" content="This SouqTill POS page does not exist. Go back home or open Download, Support, Privacy Policy, Terms or Refund Policy.">
 <meta property="og:image" content="https://souqtill.com/og-image.jpg">
@@ -64,7 +62,6 @@ document.head.appendChild(p);
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SouqTill POS — point of sale software for shops and restaurants">
 <meta name="twitter:card" content="summary_large_image">
-<meta id="twitterUrl" name="twitter:url" content="https://souqtill.com/">
 <meta id="twitterTitle" name="twitter:title" content="Page not found — SouqTill POS">
 <meta id="twitterDescription" name="twitter:description" content="This SouqTill POS page does not exist. Go back home or open Download, Support, Privacy Policy, Terms or Refund Policy.">
 <meta name="twitter:image" content="https://souqtill.com/og-image.jpg">
@@ -1203,15 +1200,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
 History routing in-page; on the live site each path is also a real folder
 page, unknown paths serve the 404 view, and old #/privacy style links are
 rewritten to the clean URL. */
-var homeTitle = "SouqTill POS — Point of Sale Software for Shops & Restaurants";
-var homeDesc = "Point of sale software for retail, supermarkets & restaurants. Offline POS system with inventory management, billing, credit & reports. Free trial.";
-var homeKeywords = "point of sale software, POS system, point of sale systems, pos software, free POS software, free POS, free offline POS software download for PC, inventory management software, inventory management, restaurant POS system, retail POS system, supermarket billing software, ePOS system, billing software for shop, shop billing software, POS software for small business, POS software for Windows, offline POS software, best POS software, POS software download, POS software for restaurants, restaurant POS software, supermarket POS software, POS software for big shops, retail chain POS software, pharmacy POS software, medical store POS software, electronics shop POS software, clothing store POS software, grocery store POS software, fast food POS software, cafe POS software, bakery POS software, departmental store POS software, wholesale POS software, offline POS software for small shops, supermarket software for small business, POS systems for small business, POS software for PC, retail chain POS, POS software for retail stores, POS software any country currency, offline POS software download for PC, POS software download for Windows 10, POS free trial";
-var homeOgTitle = "SouqTill POS — Point of Sale Software & POS System for Shops & Restaurants";
-var homeOgDesc = "A POS system for retail, supermarkets and restaurants: fast shop billing, inventory management software, credit loan, reports and cloud backup. Works offline on Windows 10/11 — free trial.";
-var homeTwitterTitle = "SouqTill POS — POS System & Point of Sale Software for Retail & Restaurants";
-var homeTwitterDesc = "Point of sale software for big and small shops, supermarkets, restaurants and pharmacies — barcode billing, inventory management, credit, reports and cloud backup, offline on Windows. Free trial.";
+var homeTitle = "POS Software & Point of Sale for Shops | SouqTill";
+var homeDesc = "SouqTill is point of sale software for grocery, medical, general and fast food shops. Fast billing, stock and udhaar records on Windows. Free trial.";
+var homeOgTitle = "POS Software & Point of Sale for Shops | SouqTill";
+var homeOgDesc = "SouqTill is point of sale software for grocery, medical, general and fast food shops. Fast billing, stock and udhaar records on Windows. Free trial.";
+var homeTwitterTitle = "POS Software & Point of Sale for Shops | SouqTill";
+var homeTwitterDesc = "SouqTill is point of sale software for grocery, medical, general and fast food shops. Fast billing, stock and udhaar records on Windows. Free trial.";
 var metaDesc = document.getElementById("metaDescription");
-var metaKeywords = document.getElementById("metaKeywords");
 var canonical = document.getElementById("canonical");
 var ogUrl = document.getElementById("ogUrl");
 var ogTitle = document.getElementById("ogTitle");
@@ -1225,14 +1220,14 @@ var metaRobots = document.getElementById("metaRobots");
 var routePaths = { privacy: "privacy-policy", terms: "terms", refund: "refund-policy", support: "support", download: "download", releases: "releases", "touch-pos": "touch-pos" };
 var pathRoutes = { "privacy-policy": "privacy", privacy: "privacy", terms: "terms", "refund-policy": "refund", refund: "refund", support: "support", download: "download", releases: "releases", "touch-pos": "touch-pos" };
 var pageMeta = {
-"privacy": { title: "Privacy Policy — SouqTill POS", desc: "SouqTill POS Privacy Policy: account and shop data, Cloud Backup, Google Drive backup, product thumbnails, device and activity logs, staff data, support messages and data deletion.", keywords: "SouqTill POS privacy policy, POS software privacy, shop data privacy, cloud backup privacy" },
-"terms": { title: "Terms of Service — SouqTill POS", desc: "SouqTill POS Terms of Service: Windows 10/11 requirements, free trial limits, paid plans, account and device security, acceptable use and backup responsibility.", keywords: "SouqTill POS terms of service, POS software terms, free trial terms, subscription terms" },
-"refund": { title: "Refund Policy — SouqTill POS", desc: "SouqTill POS Refund Policy: manual subscriptions reviewed case by case through support, with no automatic refund guarantee. Use the free trial first.", keywords: "SouqTill POS refund policy, POS software refund, subscription refund policy" },
-"support": { title: "Support / Contact — SouqTill POS", desc: "Contact SouqTill POS support through the in-app help form for download, login, billing, Cloud Backup, subscription and data help.", keywords: "SouqTill POS support, POS software help, contact SouqTill, POS login help, billing software support" },
-"releases": { title: "Releases & Updates — SouqTill POS", desc: "SouqTill POS release notes: every Windows PC update with version history and what changed in each release.", keywords: "SouqTill POS releases, POS software updates, release notes, version history, Windows POS update" },
-"touch-pos": { title: "Touch POS Software - Touchscreen POS System for Shops | SouqTill POS", desc: "SouqTill touch POS software turns a Windows touchscreen PC into a fast shop counter. Big touch buttons, product photos, camera barcode scanning and offline billing for retail and restaurants. Free trial.", keywords: "touch POS software, touchscreen POS system, touch screen POS, touchscreen billing software, touch POS terminal software, Windows touch POS, offline touch POS, touch POS for retail, touch POS for restaurants, touchscreen POS software in Pakistan, point of sale software, POS system, point of sale systems, pos software, free POS software, free POS, free offline POS software download for PC, inventory management software, inventory management, restaurant POS system, retail POS system, supermarket billing software, ePOS system, billing software for shop, shop billing software, POS software for small business, POS software for Windows, offline POS software, best POS software, POS software download, POS software for restaurants, restaurant POS software, supermarket POS software, POS software for big shops, retail chain POS software, pharmacy POS software, medical store POS software, electronics shop POS software, clothing store POS software, grocery store POS software, fast food POS software, cafe POS software, bakery POS software, departmental store POS software, wholesale POS software, offline POS software for small shops, supermarket software for small business, POS systems for small business, POS software for PC, retail chain POS, POS software for retail stores, POS software any country currency, offline POS software download for PC, POS software download for Windows 10, POS free trial" },
-"download": { title: "Download SouqTill POS — Offline POS Software for PC", desc: "Download SouqTill POS offline POS software for Windows 10/11 PC. Free trial with counter billing, stock, credit loan, reports, staff security and Cloud Backup.", keywords: "download POS software, offline POS software download for PC, POS software download for Windows 10, free trial POS software, SouqTill POS download, shop billing software download" },
-"404": { title: "Page not found — SouqTill POS", desc: "This SouqTill POS page does not exist. Go back home or open Download, Support, Privacy Policy, Terms or Refund Policy.", keywords: "SouqTill POS" }
+"privacy": { title: "Privacy Policy — SouqTill POS", desc: "SouqTill POS Privacy Policy: account and shop data, Cloud Backup, Google Drive backup, product thumbnails, device and activity logs, staff data, support messages and data deletion." },
+"terms": { title: "Terms of Service — SouqTill POS", desc: "SouqTill POS Terms of Service: Windows 10/11 requirements, free trial limits, paid plans, account and device security, acceptable use and backup responsibility." },
+"refund": { title: "Refund Policy — SouqTill POS", desc: "SouqTill POS Refund Policy: manual subscriptions reviewed case by case through support, with no automatic refund guarantee. Use the free trial first." },
+"support": { title: "SouqTill POS Support and Contact", desc: "Contact SouqTill POS support in the app 24/7, call +92 306 6560044 or email hello@souqtill.com. See what to include so we can understand the problem." },
+"releases": { title: "Releases & Updates — SouqTill POS", desc: "SouqTill POS release notes: every Windows PC update with version history and what changed in each release." },
+"touch-pos": { title: "Touch POS Software for Windows Counters | SouqTill", desc: "Tap photo cards to build a bill. SouqTill is touch POS software for Windows counters at fast food, grocery and general shops. Try it free." },
+"download": { title: "POS Software Download: Offline POS for Windows | SouqTill", desc: "Download SouqTill POS for Windows 10 or 11 (64-bit). Offline POS software for your shop counter. Start with a free trial and set up your products." },
+"404": { title: "Page not found — SouqTill POS", desc: "This SouqTill POS page does not exist. Go back home or open Download, Support, Privacy Policy, Terms or Refund Policy." }
 };
 function homePath(){
 if(location.hostname === "souqtill.com" || location.hostname === "www.souqtill.com"){ return "/"; }
@@ -1270,16 +1265,17 @@ else { a.removeAttribute("aria-current"); }
 });
 if(metaRobots){ metaRobots.setAttribute("content", name === "404" ? "noindex, follow" : "index, follow"); }
 var canonicalUrl = "https://souqtill.com/" + (routePaths[name] ? routePaths[name] + "/" : "");
+if(name !== "404"){
 if(canonical){ canonical.setAttribute("href", canonicalUrl); }
 if(hreflangEn){ hreflangEn.setAttribute("href", canonicalUrl); }
 if(hreflangDefault){ hreflangDefault.setAttribute("href", canonicalUrl); }
 if(ogUrl){ ogUrl.setAttribute("content", canonicalUrl); }
 if(twitterUrl){ twitterUrl.setAttribute("content", canonicalUrl); }
+}
 if(ogTitle){ ogTitle.setAttribute("content", name ? pageMeta[name].title : homeOgTitle); }
 if(ogDescription){ ogDescription.setAttribute("content", name ? pageMeta[name].desc : homeOgDesc); }
 if(twitterTitle){ twitterTitle.setAttribute("content", name ? pageMeta[name].title : homeTwitterTitle); }
 if(twitterDescription){ twitterDescription.setAttribute("content", name ? pageMeta[name].desc : homeTwitterDesc); }
-if(metaKeywords){ metaKeywords.setAttribute("content", name ? pageMeta[name].keywords : homeKeywords); }
 if(name){
 main.hidden = true;
 pageView.hidden = false;
